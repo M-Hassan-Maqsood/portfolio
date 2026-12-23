@@ -1,6 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Sora, JetBrains_Mono } from "next/font/google"
+import { Inter, Sora } from "next/font/google"
+import Navbar from "@/components/Navbar"
+import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 const inter = Inter({
@@ -15,25 +17,19 @@ const sora = Sora({
   display: "swap",
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-})
-
 export const metadata: Metadata = {
-  title: "Muhammad Hassan Maqsood - AI Engineer",
+  title: "Muhammad Hassan Maqsood — Associate ML Engineer",
   description:
-    "Senior AI & Machine Learning Engineer crafting intelligent systems that solve real-world problems through cutting-edge technology and innovation.",
+    "Associate AI Engineer in Lahore building production AI systems across LLMs, RAG, computer vision, NLP, and backend services with Python, Django, and FastAPI.",
   keywords:
-    "AI Engineer, Machine Learning, Computer Vision, NLP, Deep Learning, Python, TensorFlow, YOLOv8, Senior Developer",
+    "Associate ML Engineer, Associate AI Engineer, LLMs, RAG, LangChain, LangGraph, Python, Django, FastAPI, Computer Vision, NLP",
   authors: [{ name: "Muhammad Hassan Maqsood" }],
   openGraph: {
-    title: "Muhammad Hassan Maqsood - AI Engineer",
-    description: "Building intelligent systems for a smarter world through cutting-edge AI and Machine Learning",
+    title: "Muhammad Hassan Maqsood — Associate ML Engineer",
+    description:
+      "Associate AI Engineer building production AI systems across LLMs, RAG, computer vision, NLP, and backend services.",
     type: "website",
   },
-    generator: 'v0.dev'
 }
 
 export default function RootLayout({
@@ -42,8 +38,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${sora.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-inter antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning className={`dark scroll-smooth ${inter.variable} ${sora.variable}`}>
+      <body className="bg-page font-inter text-ink antialiased">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="portfolio-theme">
+          <Navbar />
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   )
 }

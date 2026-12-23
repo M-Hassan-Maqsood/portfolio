@@ -1,9 +1,10 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
-import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react"
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import SectionHeading from "@/components/SectionHeading"
+import { profile } from "@/lib/profile"
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -14,8 +15,9 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
+    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`)
+    const body = encodeURIComponent(`${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`)
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -26,147 +28,126 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-24 bg-slate-900 overflow-hidden">
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-800 opacity-50 z-0"></div>
+    <section id="contact" className="section-shell section-alt">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Let’s talk"
+          description="Open to AI engineering roles, production ML work, and technical collaboration."
+        />
 
-      {/* Animated Circles */}
-      <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-cyan-500 mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-40 h-40 rounded-full bg-blue-500 mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
-
-      <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Let's Build Something Amazing</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-8"></div>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            Ready to discuss your next AI project or explore collaboration opportunities? I'd love to hear from you.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Contact Info */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-3xl font-bold text-white mb-6">Get In Touch</h3>
-              <p className="text-lg text-slate-400 leading-relaxed mb-8">
-                Whether you're looking to implement AI solutions, need consultation on ML projects, or want to discuss
-                innovative ideas, I'm here to help turn your vision into reality.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              <div className="flex items-center group bg-slate-800/50 backdrop-blur-md rounded-xl p-4 hover:bg-slate-700/70 transition-colors duration-300">
-                <div className="w-14 h-14 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center mr-6 group-hover:scale-110 transition-transform duration-300">
-                  <Mail className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-white text-lg">Email</p>
-                  <a
-                    href="mailto:hassanios665@gmail.com"
-                    className="text-cyan-400 hover:text-cyan-300 transition-colors duration-200 text-lg"
-                  >
-                    hassanios665@gmail.com
-                  </a>
-                </div>
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="space-y-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="surface-card flex items-start gap-3 p-4"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
+                <Mail className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-faint">Email</p>
+                <p className="mt-1 text-sm text-ink">{profile.email}</p>
               </div>
-
-              <div className="flex items-center group bg-slate-800/50 backdrop-blur-md rounded-xl p-4 hover:bg-slate-700/70 transition-colors duration-300">
-                <div className="w-14 h-14 bg-gradient-to-r from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mr-6 group-hover:scale-110 transition-transform duration-300">
-                  <Phone className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-white text-lg">Phone</p>
-                  <a
-                    href="tel:+923453432496"
-                    className="text-cyan-400 hover:text-cyan-300 transition-colors duration-200 text-lg"
-                  >
-                    +92 345 3432496
-                  </a>
-                </div>
+            </a>
+            <a
+              href={profile.phoneHref}
+              className="surface-card flex items-start gap-3 p-4"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
+                <Phone className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-faint">Phone</p>
+                <p className="mt-1 text-sm text-ink">{profile.phone}</p>
               </div>
-
-              <div className="flex items-center group bg-slate-800/50 backdrop-blur-md rounded-xl p-4 hover:bg-slate-700/70 transition-colors duration-300">
-                <div className="w-14 h-14 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center mr-6 group-hover:scale-110 transition-transform duration-300">
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-white text-lg">Location</p>
-                  <p className="text-slate-400 text-lg">Lahore, Pakistan</p>
-                </div>
+            </a>
+            <div className="surface-card flex items-start gap-3 p-4">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
+                <MapPin className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-faint">Location</p>
+                <p className="mt-1 text-sm text-ink">{profile.location}</p>
               </div>
             </div>
-
-            <div className="flex gap-6 pt-8">
+            <div className="flex gap-3 pt-2">
               <a
-                href="https://github.com/M-Hassan-Maqsood"
+                href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 bg-slate-700 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="rounded-full border border-line p-2.5 text-mute hover:text-ink"
+                aria-label="GitHub"
               >
-                <Github className="w-6 h-6 text-white" />
+                <Github className="h-4 w-4" />
               </a>
               <a
-                href="https://www.linkedin.com/in/hassan-maqsood-0a165b23b/"
+                href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 bg-slate-700 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="rounded-full border border-line p-2.5 text-mute hover:text-ink"
+                aria-label="LinkedIn"
               >
-                <Linkedin className="w-6 h-6 text-white" />
+                <Linkedin className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-slate-800/50 backdrop-blur-md rounded-2xl p-8 border border-slate-600">
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="surface-card p-6 md:p-8">
+            <div className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-3">Full Name</label>
+                <label htmlFor="name" className="mb-2 block text-sm text-mute">
+                  Name
+                </label>
                 <input
+                  id="name"
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-4 bg-slate-600/50 border border-slate-500 rounded-xl text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300"
-                  placeholder="Your Name"
+                  className="w-full rounded-xl border border-line bg-[var(--input)] px-4 py-3 text-sm text-ink outline-none ring-brand placeholder:text-faint focus:ring-1"
+                  placeholder="Your name"
                   required
                 />
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-3">Email Address</label>
+                <label htmlFor="email" className="mb-2 block text-sm text-mute">
+                  Email
+                </label>
                 <input
+                  id="email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-4 bg-slate-600/50 border border-slate-500 rounded-xl text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300"
-                  placeholder="your.email@example.com"
+                  className="w-full rounded-xl border border-line bg-[var(--input)] px-4 py-3 text-sm text-ink outline-none ring-brand placeholder:text-faint focus:ring-1"
+                  placeholder="you@example.com"
                   required
                 />
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-3">Message</label>
+                <label htmlFor="message" className="mb-2 block text-sm text-mute">
+                  Message
+                </label>
                 <textarea
+                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={6}
-                  className="w-full px-4 py-4 bg-slate-600/50 border border-slate-500 rounded-xl text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 resize-none"
-                  placeholder="Tell me about your project or how we can collaborate..."
+                  className="w-full resize-none rounded-xl border border-line bg-[var(--input)] px-4 py-3 text-sm text-ink outline-none ring-brand placeholder:text-faint focus:ring-1"
+                  placeholder="How can I help?"
                   required
                 />
               </div>
-
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 px-6 rounded-xl font-semibold hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-cyan-500/25"
+                className="w-full rounded-full bg-[var(--brand-fill)] px-5 py-3 text-sm font-medium text-[#0b0d10] transition-colors hover:bg-[var(--brand-fill-hover)]"
               >
-                <Send size={20} />
-                Send Message
+                Send message
               </button>
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>

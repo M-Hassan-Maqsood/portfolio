@@ -11,6 +11,15 @@ const config: Config = {
   theme: {
   	extend: {
   		colors: {
+  			page: 'var(--page)',
+  			ink: 'var(--ink)',
+  			mute: 'var(--mute)',
+  			faint: 'var(--faint)',
+  			line: 'var(--line)',
+  			surface: 'var(--surface)',
+  			chip: 'var(--chip)',
+  			wash: 'var(--wash)',
+  			brand: 'var(--brand)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

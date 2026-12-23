@@ -1,75 +1,47 @@
+import SectionHeading from "@/components/SectionHeading"
+
+const facts = [
+  { label: "Focus", value: "LLMs, RAG, agents, computer vision, NLP" },
+  { label: "Stack", value: "Python, Django, FastAPI, AWS, GCP" },
+]
+
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-400 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
-      </div>
+    <section id="about" className="section-shell">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading
+          eyebrow="About"
+          title="Production AI systems, end to end"
+          description="I design multi-tenant applications, intelligent agent workflows, and automation pipelines, then ship them as reliable services teams can run in production."
+        />
 
-      <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">About Me</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-8"></div>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Profile Section */}
-            <div className="text-center lg:text-left">
-              {/* Profile Photo */}
-              <div className="relative mb-8 flex justify-center lg:justify-start">
-                <div className="relative">
-                  <div className="w-56 h-56 md:w-64 md:h-64 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full p-1 shadow-xl">
-                    <div className="w-full h-full bg-slate-700 rounded-full flex items-center justify-center overflow-hidden">
-                      <img
-                        src="/pic.jpg"
-                        alt="Muhammad Hassan Maqsood"
-                        className="w-full h-full object-cover object-[center_15%] rounded-full"
-                      />
-                    </div>
-                  </div>
-                  {/* Floating Elements */}
-                  <div className="absolute -top-4 -right-4 w-10 h-10 bg-cyan-400 rounded-full animate-pulse shadow-lg"></div>
-                  <div className="absolute -bottom-4 -left-4 w-8 h-8 bg-blue-500 rounded-full animate-pulse delay-1000 shadow-lg"></div>
-                </div>
-              </div>
-
-              {/* Name and Title */}
-              <div className="space-y-4">
-                <h3 className="text-3xl font-bold text-white">Muhammad Hassan Maqsood</h3>
-                <p className="text-xl text-cyan-300 font-medium">AI Engineer</p>
-              </div>
-            </div>
-
-            {/* Bio Section */}
-            <div className="space-y-6">
-              <div className="space-y-4 text-lg text-slate-300 leading-relaxed">
-                <p>
-                  Passionate AI Engineer specializing in Computer Vision, NLP, and Deep Learning with hands-on
-                  experience in deploying intelligent systems on embedded devices.
-                </p>
-                <p>
-                  Currently advancing AI education as a Teaching Assistant while developing cutting-edge ML solutions
-                  that bridge the gap between research and real-world applications.
-                </p>
-                <p>
-                  Focused on creating innovative AI solutions that solve complex problems and drive meaningful impact
-                  across various industries.
-                </p>
-              </div>
-
-              {/* CTA Button */}
-              <div className="pt-6">
-                <a
-                  href="mailto:hassanios665@gmail.com"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full font-semibold hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/25"
-                >
-                  Let's Connect
-                </a>
-              </div>
-            </div>
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="space-y-5 text-base leading-8 text-mute">
+            <p>
+              I am an Associate ML Engineer at Code Graphers. I build and deploy production AI systems across
+              large language models, retrieval-augmented generation, computer vision, NLP, and backend services.
+            </p>
+            <p>
+              My work covers the full path from data ingestion to cloud deployment on AWS and GCP. I build
+              scalable REST APIs with Python, Django, and FastAPI, and I integrate models, databases, and
+              third-party APIs into usable products.
+            </p>
+            <p>
+              Before this role, I completed a Software Engineer internship at Barq Dev, where I worked on Django
+              applications, REST APIs, and backend performance. Earlier, I worked as an AI intern and teaching
+              assistant at Deep Embed, building computer vision systems and mentoring students in machine
+              learning.
+            </p>
           </div>
+
+          <dl className="grid gap-3 self-start">
+            {facts.map((fact) => (
+              <div key={fact.label} className="rounded-2xl border border-line bg-surface px-5 py-4">
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-faint">{fact.label}</dt>
+                <dd className="mt-2 text-sm text-ink">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

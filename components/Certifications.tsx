@@ -1,72 +1,50 @@
 import { ExternalLink } from "lucide-react"
+import SectionHeading from "@/components/SectionHeading"
+
+const certifications = [
+  {
+    title: "Certification of Artificial Intelligence",
+    issuer: "IUB",
+    href: "https://drive.google.com/file/d/1mF4CBwpNNgsItJgmjx7xljIBAJhEvCKy/view?usp=sharing",
+  },
+  {
+    title: "Supervised Machine Learning: Regression and Classification",
+    issuer: "DeepLearning.AI / Coursera",
+    href: "https://coursera.org/account/accomplishments/verify/T1FUCBJN0Z46",
+  },
+  {
+    title: "Introduction to Microsoft Azure Cloud Services",
+    issuer: "Microsoft",
+    href: "https://coursera.org/account/accomplishments/records/43QLKYEGR2VD",
+  },
+  {
+    title: "Python for Everybody",
+    issuer: "Coursera",
+    href: "https://coursera.org/verify/9HFAH9XQ23WQ",
+  },
+]
 
 export default function Certifications() {
-  const certifications = [
-    {
-      title: "Artificial Intelligence Certification",
-      issuer: "IUB",
-      logo: "🎓",
-      color: "from-blue-500 to-cyan-500",
-      link: "#",
-    },
-    {
-      title: "Python for Everybody",
-      issuer: "Coursera",
-      logo: "🐍",
-      color: "from-green-500 to-teal-500",
-      link: "#",
-    },
-    {
-      title: "Microsoft Azure Cloud Services",
-      issuer: "Coursera",
-      logo: "☁️",
-      color: "from-blue-600 to-indigo-600",
-      link: "#",
-    },
-    {
-      title: "Supervised Machine Learning",
-      issuer: "Coursera",
-      logo: "🤖",
-      color: "from-purple-500 to-pink-500",
-      link: "#",
-    },
-  ]
-
   return (
-    <section id="certifications" className="py-24 bg-slate-800">
-      <div className="container mx-auto px-6 max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Certifications</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-8"></div>
-        </div>
+    <section id="certifications" className="section-shell section-alt">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading eyebrow="Certifications" title="Selected credentials" />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {certifications.map((cert, index) => (
-            <div
-              key={index}
-              className="relative group bg-black/20 rounded-2xl p-6 border border-slate-600 hover:border-cyan-400/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-cyan-500/10 text-center"
+        <div className="grid gap-4 md:grid-cols-2">
+          {certifications.map((cert) => (
+            <a
+              key={cert.title}
+              href={cert.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="surface-card flex items-start justify-between gap-4 p-6"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-500 z-0"></div>
-              <div
-                className={`relative w-20 h-20 bg-gradient-to-r ${cert.color} rounded-2xl flex items-center justify-center mx-auto mb-4 text-4xl group-hover:scale-110 transition-transform duration-300 z-10`}
-              >
-                {cert.logo}
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-brand">{cert.issuer}</p>
+                <h3 className="mt-2 text-sm font-medium leading-6 text-ink">{cert.title}</h3>
               </div>
-
-              <h3 className="relative text-lg font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300 z-10">
-                {cert.title}
-              </h3>
-
-              <p className="relative text-slate-400 mb-4 z-10">{cert.issuer}</p>
-
-              <a
-                href={cert.link}
-                className="relative flex items-center gap-2 mx-auto text-cyan-400 hover:text-cyan-300 transition-colors duration-200 opacity-0 group-hover:opacity-100 z-10"
-              >
-                <ExternalLink size={16} />
-                <span className="text-sm font-medium">View Certificate</span>
-              </a>
-            </div>
+              <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-faint" />
+            </a>
           ))}
         </div>
       </div>
