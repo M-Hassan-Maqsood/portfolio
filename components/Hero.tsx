@@ -14,7 +14,7 @@ export default function Hero() {
         <div>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--brand)_25%,transparent)] bg-[var(--brand-soft)] px-3 py-1 text-xs text-[var(--brand-badge)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)] shadow-[0_0_12px_rgba(125,205,192,0.9)]" />
-            Available for AI engineering work
+            Available
           </p>
 
           <h1 className="font-sora text-4xl font-semibold tracking-tight text-ink md:text-6xl md:leading-[1.02]">
