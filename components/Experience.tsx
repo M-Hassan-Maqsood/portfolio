@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const experiences = [
@@ -68,8 +69,9 @@ export default function Experience() {
         />
 
         <div className="relative space-y-6 before:absolute before:bottom-4 before:left-[11px] before:top-4 before:w-px before:bg-line md:before:left-[15px]">
-          {experiences.map((job) => (
-            <article key={`${job.company}-${job.title}`} className="relative pl-10 md:pl-12">
+          {experiences.map((job, index) => (
+            <Reveal key={`${job.company}-${job.title}`} variant="card" delay={index * 90}>
+            <article className="relative pl-10 md:pl-12">
               <span className="absolute left-0 top-7 h-6 w-6 rounded-full border border-[color-mix(in_srgb,var(--brand)_40%,transparent)] bg-page md:top-8">
                 <span className="absolute inset-[7px] rounded-full bg-brand" />
               </span>
@@ -103,6 +105,7 @@ export default function Experience() {
                 </ul>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -40,6 +40,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`dark scroll-smooth ${inter.variable} ${sora.variable}`}>
       <body className="bg-page font-inter text-ink antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("motion-ready")`,
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="portfolio-theme">
           <Navbar />
           {children}

@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const subjects = [
@@ -15,6 +16,7 @@ export default function Education() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading eyebrow="Education" title="Academic background" />
 
+        <Reveal variant="card" delay={80}>
         <div className="surface-card overflow-hidden">
           <div className="grid md:grid-cols-[1fr_auto]">
             <div className="p-6 md:p-8">
@@ -39,6 +41,7 @@ export default function Education() {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react"
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const certifications = [
@@ -31,20 +32,21 @@ export default function Certifications() {
         <SectionHeading eyebrow="Certifications" title="Selected credentials" />
 
         <div className="grid gap-4 md:grid-cols-2">
-          {certifications.map((cert) => (
-            <a
-              key={cert.title}
-              href={cert.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="surface-card flex items-start justify-between gap-4 p-6"
-            >
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-brand">{cert.issuer}</p>
-                <h3 className="mt-2 text-sm font-medium leading-6 text-ink">{cert.title}</h3>
-              </div>
-              <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-faint" />
-            </a>
+          {certifications.map((cert, index) => (
+            <Reveal key={cert.title} variant="card" delay={index * 80}>
+              <a
+                href={cert.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="surface-card flex h-full items-start justify-between gap-4 p-6"
+              >
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-brand">{cert.issuer}</p>
+                  <h3 className="mt-2 text-sm font-medium leading-6 text-ink">{cert.title}</h3>
+                </div>
+                <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-faint" />
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react"
 import Image from "next/image"
-import { Github } from "lucide-react"
+import { ChevronLeft, ChevronRight, Github } from "lucide-react"
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const projects = [
@@ -13,7 +14,7 @@ const projects = [
     description:
       "Multi-modal RAG platform that converts documents, web pages, audio, and videos into searchable AI knowledge bases. Includes async extraction, transcription, chunking, and embeddings, plus hybrid search, reranking, citations, multi-LLM support, usage tracking, and credit-based billing.",
     tech: ["RAG", "LLMs", "Async pipelines", "Embeddings", "Search"],
-    image: "/knowledge-hub.jpg",
+    images: ["/knowledge-hub.jpg"],
   },
   {
     title: "Decisio",
@@ -22,7 +23,7 @@ const projects = [
     description:
       "Multi-tenant AI decision-support platform that turns plant-floor incidents into structured diagnoses and Decision Briefs. Built with LangGraph workflows, FastAPI, Qdrant RAG memory, deterministic safety controls, a React operations console, and PostgreSQL.",
     tech: ["LangGraph", "FastAPI", "Qdrant", "React", "PostgreSQL"],
-    image: "/decisio.jpg",
+    images: ["/decisio.jpg"],
   },
   {
     title: "Shams Vision",
@@ -31,7 +32,7 @@ const projects = [
     description:
       "FMCG shelf monitoring and competitor tracking platform. An asynchronous image pipeline uses Gemini Vision to extract product names, brands, prices, and packaging, with Celery workflows, catalog matching, Redis caching, and inference monitoring.",
     tech: ["Gemini Vision", "Celery", "Redis", "Computer Vision"],
-    image: "/shams-vision.jpg",
+    images: ["/shams-vision.jpg"],
   },
   {
     title: "SensaVision",
@@ -40,7 +41,7 @@ const projects = [
     description:
       "End-to-end traffic and safety monitoring platform. Live camera feeds run through YOLO on site; collision events upload clips and JSON to Google Cloud for operator review, with optional emergency alerts and vision-model summaries covering collision type, severity, and vehicles.",
     tech: ["YOLO", "Google Cloud", "Computer Vision", "Dashboards"],
-    image: "/sensavision.jpg",
+    images: ["/sensavision.jpg"],
   },
   {
     title: "Human Detection on Raspberry Pi",
@@ -50,7 +51,7 @@ const projects = [
       "Real-time human detection system using a custom-trained YOLOv8s model. Collected and annotated about 2,000 images in Roboflow, trained and evaluated the model, then deployed it on a Raspberry Pi with a connected camera.",
     tech: ["YOLOv8s", "Roboflow", "Raspberry Pi", "Edge AI"],
     github: "https://github.com/M-Hassan-Maqsood/Object-Detection",
-    image: "/humdet.png",
+    images: ["/humdet.png", "/hu3.jpeg", "/hu4.jpeg"],
   },
   {
     title: "VISRA AI",
@@ -60,7 +61,7 @@ const projects = [
       "AI e-commerce assistant with visual search, personalized recommendations, and a conversational chatbot. Built with computer vision, sentence transformers, and an LLM-backed shopping flow.",
     tech: ["Computer Vision", "NLP", "Recommenders", "Flask", "React"],
     github: "https://github.com/M-Hassan-Maqsood/Elegance-Store",
-    image: "/g7.jpg",
+    images: ["/g7.jpg", "/g1.jpg", "/g3.jpg"],
   },
   {
     title: "Face Recognition Attendance System",
@@ -70,7 +71,7 @@ const projects = [
       "Attendance system using MTCNN for detection and FaceNet for identity matching, with Firebase for student records and reports.",
     tech: ["FaceNet", "MTCNN", "FastAPI", "Firebase"],
     github: "https://github.com/M-Hassan-Maqsood",
-    image: "/fa1.jpg",
+    images: ["/fa1.jpg", "/fa2.jpg", "/fa5.jpg"],
   },
   {
     title: "Skin Disease Detector",
@@ -80,7 +81,7 @@ const projects = [
       "Image classification app for skin conditions with a simple upload flow and downloadable diagnostic reports.",
     tech: ["CNN", "Computer Vision", "Healthcare", "Python"],
     github: "https://github.com/M-Hassan-Maqsood/Skin-disease-detector",
-    image: "/skin1.jpg",
+    images: ["/skin1.jpg", "/skin2.jpg", "/skin3.jpg"],
   },
   {
     title: "Research Email Generator",
@@ -90,7 +91,7 @@ const projects = [
       "Desktop tool that parses a resume and contact list, then drafts personalized academic outreach emails with Gemini.",
     tech: ["NLP", "Gemini", "Python", "Automation"],
     github: "https://github.com/M-Hassan-Maqsood/Researcher-Email-Generator",
-    image: "/1.jpg",
+    images: ["/1.jpg", "/2.jpg", "/4.jpg"],
   },
 ]
 
@@ -100,21 +101,87 @@ const filters = [
   { id: "earlier", label: "Earlier projects" },
 ] as const
 
-function ProjectImage({ src, alt, featured = false }: { src: string; alt: string; featured?: boolean }) {
+function ProjectGallery({
+  images,
+  alt,
+  featured = false,
+}: {
+  images: string[]
+  alt: string
+  featured?: boolean
+}) {
+  const [index, setIndex] = useState(0)
+  const total = images.length
+  const hasMultiple = total > 1
+
+  const showImage = (nextIndex: number) => {
+    setIndex((nextIndex + total) % total)
+  }
+
   return (
-    <div className={`relative overflow-hidden bg-[var(--photo)] ${featured ? "min-h-[260px] md:h-full md:min-h-[340px]" : "aspect-[16/9]"}`}>
+    <div
+      className={`relative overflow-hidden bg-[var(--photo)] ${featured ? "min-h-[260px] md:h-full md:min-h-[340px]" : "aspect-[16/9]"}`}
+    >
       <div className="absolute inset-x-0 top-0 z-10 flex h-8 items-center gap-1.5 border-b border-line bg-[var(--chrome)] px-3">
         <span className="h-2 w-2 rounded-full bg-[color-mix(in_srgb,var(--faint)_50%,transparent)]" />
         <span className="h-2 w-2 rounded-full bg-[color-mix(in_srgb,var(--faint)_50%,transparent)]" />
         <span className="h-2 w-2 rounded-full bg-[color-mix(in_srgb,var(--faint)_50%,transparent)]" />
+        {hasMultiple ? (
+          <span className="ml-auto text-[11px] tabular-nums text-faint">
+            {index + 1} / {total}
+          </span>
+        ) : null}
       </div>
       <div className="absolute inset-x-0 bottom-0 top-8">
         <Image
-          src={src}
-          alt={alt}
+          src={images[index]}
+          alt={`${alt} screenshot ${index + 1} of ${total}`}
           fill
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         />
+        {hasMultiple ? (
+          <>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation()
+                showImage(index - 1)
+              }}
+              className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] text-ink shadow-sm transition-colors hover:bg-surface"
+              aria-label={`Previous ${alt} screenshot`}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation()
+                showImage(index + 1)
+              }}
+              className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] text-ink shadow-sm transition-colors hover:bg-surface"
+              aria-label={`Next ${alt} screenshot`}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--surface)_82%,transparent)] px-2 py-1.5">
+              {images.map((image, imageIndex) => (
+                <button
+                  key={image}
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    showImage(imageIndex)
+                  }}
+                  className={`h-1.5 rounded-full transition-all ${
+                    imageIndex === index ? "w-4 bg-[var(--brand)]" : "w-1.5 bg-[color-mix(in_srgb,var(--faint)_70%,transparent)]"
+                  }`}
+                  aria-label={`Show ${alt} screenshot ${imageIndex + 1}`}
+                  aria-current={imageIndex === index ? "true" : undefined}
+                />
+              ))}
+            </div>
+          </>
+        ) : null}
       </div>
     </div>
   )
@@ -142,7 +209,7 @@ export default function Projects() {
               description="Production AI systems from recent work, plus earlier applied machine learning and computer vision projects."
             />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <Reveal delay={80} className="flex flex-wrap gap-2">
             {filters.map((item) => (
               <button
                 key={item.id}
@@ -157,12 +224,13 @@ export default function Projects() {
                 {item.label}
               </button>
             ))}
-          </div>
+          </Reveal>
         </div>
 
         {featured ? (
-          <article className="group mb-6 overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-[var(--line-strong)] md:grid md:grid-cols-[1.15fr_0.85fr]">
-            {featured.image ? <ProjectImage src={featured.image} alt={featured.title} featured /> : null}
+          <Reveal key={`${filter}-${featured.title}`} variant="card">
+          <article className="project-card group mb-6 overflow-hidden md:grid md:grid-cols-[1.15fr_0.85fr]">
+            {featured.images.length ? <ProjectGallery images={featured.images} alt={featured.title} featured /> : null}
             <div className="flex flex-col justify-center p-6 md:p-8">
               <p className="text-[11px] uppercase tracking-[0.18em] text-brand">{featured.category}</p>
               <h3 className="mt-2 font-sora text-2xl font-semibold text-ink">{featured.title}</h3>
@@ -176,15 +244,14 @@ export default function Projects() {
               </div>
             </div>
           </article>
+          </Reveal>
         ) : null}
 
         <div className="grid gap-6 md:grid-cols-2">
-          {rest.map((project) => (
-            <article
-              key={project.title}
-              className="group overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-[var(--line-strong)]"
-            >
-              {project.image ? <ProjectImage src={project.image} alt={project.title} /> : null}
+          {rest.map((project, index) => (
+            <Reveal key={`${filter}-${project.title}`} variant="card" delay={index * 80}>
+            <article className="project-card group h-full overflow-hidden">
+              {project.images.length ? <ProjectGallery images={project.images} alt={project.title} /> : null}
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -213,6 +280,7 @@ export default function Projects() {
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

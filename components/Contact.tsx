@@ -3,6 +3,7 @@
 import type React from "react"
 import { useState } from "react"
 import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 import { profile } from "@/lib/profile"
 
@@ -38,6 +39,7 @@ export default function Contact() {
 
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="space-y-4">
+            <Reveal variant="card" delay={40}>
             <a
               href={`mailto:${profile.email}`}
               className="surface-card flex items-start gap-3 p-4"
@@ -50,6 +52,8 @@ export default function Contact() {
                 <p className="mt-1 text-sm text-ink">{profile.email}</p>
               </div>
             </a>
+            </Reveal>
+            <Reveal variant="card" delay={110}>
             <a
               href={profile.phoneHref}
               className="surface-card flex items-start gap-3 p-4"
@@ -62,6 +66,8 @@ export default function Contact() {
                 <p className="mt-1 text-sm text-ink">{profile.phone}</p>
               </div>
             </a>
+            </Reveal>
+            <Reveal variant="card" delay={180}>
             <div className="surface-card flex items-start gap-3 p-4">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
                 <MapPin className="h-4 w-4" />
@@ -71,6 +77,8 @@ export default function Contact() {
                 <p className="mt-1 text-sm text-ink">{profile.location}</p>
               </div>
             </div>
+            </Reveal>
+            <Reveal delay={240}>
             <div className="flex gap-3 pt-2">
               <a
                 href={profile.github}
@@ -91,8 +99,10 @@ export default function Contact() {
                 <Linkedin className="h-4 w-4" />
               </a>
             </div>
+            </Reveal>
           </div>
 
+          <Reveal variant="card" delay={120}>
           <form onSubmit={handleSubmit} className="surface-card p-6 md:p-8">
             <div className="space-y-5">
               <div>
@@ -148,6 +158,7 @@ export default function Contact() {
               </button>
             </div>
           </form>
+          </Reveal>
         </div>
       </div>
     </section>

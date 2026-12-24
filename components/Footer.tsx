@@ -1,9 +1,10 @@
+import Reveal from "@/components/Reveal"
 import { profile } from "@/lib/profile"
 
 export default function Footer() {
   return (
     <footer className="border-t border-line py-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
+      <Reveal className="mx-auto flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-sora text-lg font-semibold text-ink">{profile.name}</p>
           <p className="mt-2 text-sm text-faint">
@@ -25,7 +26,7 @@ export default function Footer() {
             Resume
           </a>
         </div>
-      </div>
+      </Reveal>
     </footer>
   )
 }

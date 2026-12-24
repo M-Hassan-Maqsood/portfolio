@@ -1,4 +1,5 @@
 import { Award, BookOpen, Trophy, Users } from "lucide-react"
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const achievements = [
@@ -31,16 +32,18 @@ export default function Achievements() {
         <SectionHeading eyebrow="Community" title="Leadership and activities" />
 
         <div className="grid gap-4 md:grid-cols-2">
-          {achievements.map((item) => {
+          {achievements.map((item, index) => {
             const Icon = item.icon
             return (
-              <article key={item.title} className="surface-card p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <h3 className="mt-4 text-sm font-medium text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-mute">{item.detail}</p>
-              </article>
+              <Reveal key={item.title} variant="card" delay={index * 80}>
+                <article className="surface-card h-full p-6">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <h3 className="mt-4 text-sm font-medium text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-mute">{item.detail}</p>
+                </article>
+              </Reveal>
             )
           })}
         </div>

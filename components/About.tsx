@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const facts = [
@@ -16,7 +17,7 @@ export default function About() {
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
-          <div className="space-y-5 text-base leading-8 text-mute">
+          <Reveal className="space-y-5 text-base leading-8 text-mute" delay={80}>
             <p>
               I am an Associate ML Engineer at Code Graphers. I build and deploy production AI systems across
               large language models, retrieval-augmented generation, computer vision, NLP, and backend services.
@@ -32,14 +33,16 @@ export default function About() {
               assistant at Deep Embed, building computer vision systems and mentoring students in machine
               learning.
             </p>
-          </div>
+          </Reveal>
 
           <dl className="grid gap-3 self-start">
-            {facts.map((fact) => (
-              <div key={fact.label} className="rounded-2xl border border-line bg-surface px-5 py-4">
-                <dt className="text-[11px] uppercase tracking-[0.18em] text-faint">{fact.label}</dt>
-                <dd className="mt-2 text-sm text-ink">{fact.value}</dd>
-              </div>
+            {facts.map((fact, index) => (
+              <Reveal key={fact.label} variant="card" delay={140 + index * 90}>
+                <div className="surface-card px-5 py-4">
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-faint">{fact.label}</dt>
+                  <dd className="mt-2 text-sm text-ink">{fact.value}</dd>
+                </div>
+              </Reveal>
             ))}
           </dl>
         </div>

@@ -10,10 +10,13 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState("")
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
     const updateNav = () => {
       setScrolled(window.scrollY > 12)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0)
 
       const offset = 120
       let current = ""
@@ -43,9 +46,10 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="nav-in fixed inset-x-0 top-0 z-50">
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <div
-        className={`transition-colors duration-200 ${
+        className={`backdrop-blur-xl transition-colors duration-300 ${
           scrolled || open ? "border-b border-line bg-[var(--header-solid)]" : "bg-[var(--header)]"
         }`}
       >

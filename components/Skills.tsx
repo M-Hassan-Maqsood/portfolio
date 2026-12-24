@@ -1,4 +1,5 @@
 import { BarChart3, Brain, Code2, Server, Wrench } from "lucide-react"
+import Reveal from "@/components/Reveal"
 import SectionHeading from "@/components/SectionHeading"
 
 const groups = [
@@ -58,24 +59,26 @@ export default function Skills() {
         />
 
         <div className="grid gap-5 md:grid-cols-6">
-          {groups.map((group) => {
+          {groups.map((group, index) => {
             const Icon = group.icon
             return (
-              <div key={group.title} className={`surface-card p-6 ${group.span}`}>
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <h3 className="text-sm font-medium text-ink">{group.title}</h3>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span key={skill} className="rounded-full bg-chip px-3 py-1 text-xs text-mute">
-                      {skill}
+              <Reveal key={group.title} variant="card" delay={index * 80} className={group.span}>
+                <div className="surface-card h-full p-6">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-brand">
+                      <Icon className="h-4 w-4" />
                     </span>
-                  ))}
+                    <h3 className="text-sm font-medium text-ink">{group.title}</h3>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <span key={skill} className="rounded-full bg-chip px-3 py-1 text-xs text-mute">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             )
           })}
         </div>
